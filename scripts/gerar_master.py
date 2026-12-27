@@ -181,7 +181,7 @@ def office(idx,photo,claim,summary,items,extra,related,action):
 <figure>{pic(photo,True,'(max-width: 760px) 100vw, 45vw')}</figure></div></section>
 <section class="wrap split pad detail"><div><p class="tag">{what}</p><h2>Como funciona</h2>{tiers(items)}</div>
 <aside>{extra}<div class="actions">{related}</div></aside></section>"""
-    page(f'/oficinas/{slug}/','Oficina de '+label,summary,outer,'inner '+slug,photo)
+    page(f'/oficinas/{slug}/','Oficina social' if slug=='social' else 'Oficina de '+label,summary,outer,'inner '+slug,photo)
 
 office(0,'desfile','Da ideia à peça.','Uma foto para o cardápio, um vídeo para lançar uma coleção ou uma campanha completa. Começamos pelo que você quer comunicar.',[
  ('Identidade e design','Logotipo, peças para redes sociais e materiais de divulgação que respeitam a identidade da sua marca.'),
