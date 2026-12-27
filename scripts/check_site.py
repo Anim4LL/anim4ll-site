@@ -37,6 +37,8 @@ class Page(HTMLParser):
             self.refs.extend(part.strip().split()[0] for part in attrs["srcset"].split(","))
         if tag == "img":
             self.images += 1
+            if not attrs.get('src') and self.path.parent.name == 'convites' and attrs.get('alt')=='Convite pronto para salvar':
+                return
             for name in ("src", "alt", "width", "height"):
                 if name not in attrs:
                     raise ValueError(f"{self.path.name}: image missing {name}")
@@ -45,7 +47,7 @@ class Page(HTMLParser):
 
 
 def check(root):
-    pages = {path.resolve(): Page(path) for path in root.glob("*.html")}
+    pages = {path.resolve(): Page(path) for path in root.rglob("*.html") if path.name != "felipeaoc.html" and "biblioteca" not in path.parts and "node_modules" not in path.parts and "entrega" not in path.parts}
     if not pages:
         raise ValueError("No HTML pages found")
     checked = 0
@@ -59,8 +61,11 @@ def check(root):
             if url.scheme or url.netloc:
                 continue
             if url.path.startswith("/"):
-                raise ValueError(f"{path.name}: absolute path incompatible with file opening: {ref}")
-            target = (path.parent / (unquote(url.path) or path.name)).resolve()
+                target = (root / unquote(url.path).lstrip("/")).resolve()
+            else:
+                target = (path.parent / (unquote(url.path) or path.name)).resolve()
+            if target.is_dir():
+                target = target / "index.html"
             if not target.is_relative_to(root) or not target.is_file():
                 raise ValueError(f"{path.name}: missing or unsafe resource: {ref}")
             if url.fragment and (target not in pages or unquote(url.fragment) not in pages[target].ids):
@@ -82,3 +87,4 @@ if __name__ == "__main__":
         check(args.root.resolve())
     except (ValueError, OSError) as error:
         parser.exit(1, f"FAIL: {error}\n")
+

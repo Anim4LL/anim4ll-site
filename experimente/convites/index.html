@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Editor de convites · anim4ll</title>
+<meta name="description" content="Crie um convite digital personalizado, confira a prévia e baixe gratuitamente a imagem em PNG.">
+<link rel="canonical" href="https://anim4ll-site.vercel.app/experimente/convites/">
+<meta name="theme-color" content="#1f1b22">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="anim4ll">
+<meta property="og:title" content="Editor de convites · anim4ll">
+<meta property="og:description" content="Crie um convite digital personalizado, confira a prévia e baixe gratuitamente a imagem em PNG.">
+<meta property="og:url" content="https://anim4ll-site.vercel.app/experimente/convites/">
+<meta property="og:image" content="https://anim4ll-site.vercel.app/assets/master/rio.webp">
+<meta property="og:image:alt" content="Árvores e céu azul refletidos na água entre duas margens de pedra">
+<link rel="icon" href="/assets/master/favicon.svg">
+<link rel="preload" as="font" href="/assets/master/inter.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/master.css">
+<script defer src="/master.js"></script>
+</head>
+<body class="">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="header"><div class="wrap bar">
+<a class="brand" href="/" aria-label="anim4ll, início"><img src="/assets/master/marca.png" alt="anim4ll" width="390" height="115"></a>
+<button class="menu" hidden aria-controls="nav" aria-expanded="false"><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+<nav id="nav" aria-label="Principal"><a href="/oficinas/">Oficinas</a><a href="/quadros/">Quadros</a><a href="/direto/">Direto</a><a href="/experimente/">Experimente</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a class="mobile" href="/felipeaoc.html">Portfólio de Felipe</a></nav>
+<a class="btn small outline" href="/calculadora/" ><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM8 7h8M8 12h.2M12 12h.2M16 12h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Calculadora</a>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<div class="wrap heading"><p class="tag"><a href="/experimente/">Experimente</a> / criação</p><h1>Editor de convites</h1><p class="lead">A prévia acompanha o que você digita. Baixe o convite em PNG vertical, com 1080 × 1350 pixels.</p></div><noscript><p class="wrap notice">Ative o JavaScript do navegador para usar a ferramenta interativa ou <a class="text" href="/contato/">fale com a oficina</a>.</p></noscript>
+<div class="wrap split lower detail" hidden id="invitation"><form id="invite">
+<label>Nome do evento<input id="event" maxlength="56" required placeholder="Ex. Café de inauguração"></label>
+<label>Data e horário<input id="when" maxlength="54" required placeholder="Ex. Sábado, 12 de abril, às 16h"></label>
+<label>Local<input id="place" required maxlength="90" placeholder="Nome do espaço ou endereço"></label>
+<label>Mensagem ou confirmação<input id="rsvp" maxlength="80" placeholder="Ex. Confirme sua presença até sexta."></label>
+<label>Paleta<select id="palette"><option value="violet">Uva e creme</option><option value="green">Verde e lima</option><option value="black">Grafite e laranja</option></select></label>
+<button class="btn dark" type="submit">Baixar convite em PNG</button><p role="status"></p></form>
+<div class="canvas-box"><canvas id="poster" width="1080" height="1350" aria-label="Prévia visual do convite com os dados informados">Prévia do convite</canvas><div id="download" hidden><img width="1080" height="1350" alt="Convite pronto para salvar"><a class="text" download="convite.png">Baixar novamente</a></div></div></div>
+<section class="last" id="contato"><div class="wrap flex"><div><h2>Vamos conversar?</h2><p>Conte o que você quer resolver. A primeira conversa online é gratuita e sem compromisso.</p></div><a class="btn " href="https://wa.me/5531920080846?text=Ol%C3%A1%2C%20anim4ll%21%20Quero%20conversar%20sobre%20Editor%20de%20convites." ><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14a4 4 0 0 1-4 4H9l-6 4 1-6a4 4 0 0 1-1-3V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4Z M8 9h7M8 13h4"/></svg>Conversar pelo WhatsApp</a></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="/" aria-label="anim4ll, início"><img src="/assets/master/marca.png" alt="anim4ll" width="390" height="115"></a><p>oficina de comunicação<br>Betim, Minas Gerais</p></div>
+<nav aria-label="Rodapé"><a href="/oficinas/">Oficinas</a><a href="/quadros/">Quadros</a><a href="/direto/">Direto</a><a href="/experimente/">Experimente</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/calculadora/">Calculadora</a><a href="/felipeaoc.html">Portfólio de Felipe Correia</a></nav>
+<div class="socials"><a href="https://wa.me/5531920080846">WhatsApp (31) 92008-0846</a><a href="https://www.instagram.com/4nim4ll/">Instagram @4nim4ll</a></div>
+</div></footer>
+<dialog aria-labelledby="light-title"><div class="light-head"><p id="light-title"></p><button type="button" id="dismiss"><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg> Fechar</button></div><div id="light-content"></div></dialog>
+</body></html>
